@@ -63,7 +63,11 @@ function DemoBar() {
 }
 
 export function CustomerLayout() {
-  const { s } = useStore()
+  const { s, d } = useStore()
+  // the storefront is the customer's view: coming back from the portal resets the role
+  useEffect(() => {
+    if (s.role !== 'customer') d({ type: 'role', role: 'customer' })
+  }, [s.role, d])
   const [open, setOpen] = useState(false)
   const loc = useLocation()
   useEffect(() => {
